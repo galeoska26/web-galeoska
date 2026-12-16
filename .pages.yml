@@ -1,0 +1,143 @@
+media:
+  input: public/imagenes
+  output: /imagenes
+
+content:
+  - name: obras
+    label: Galería de Obras
+    type: collection
+    path: src/content/obras
+    view:
+      fields: [titulo, artista, estado, imagen]
+    fields:
+      - name: titulo
+        label: Título de la obra
+        type: string
+        required: true
+      - name: artista
+        label: Artista
+        type: select
+        options:
+          values:
+            - Martina Bugallo
+            - Mavi Castañeiras
+            - Sergio Ribeiro
+        required: true
+      - name: imagen
+        label: Fotografía de la obra
+        type: image
+        required: true
+      - name: tecnica
+        label: Técnica y soporte
+        type: string
+      - name: medidas
+        label: Medidas (ej. 80 x 60 cm)
+        type: string
+      - name: anio
+        label: Año
+        type: number
+      - name: precio
+        label: Precio orientativo (opcional, ej. 250 € o Consultar)
+        type: string
+      - name: estado
+        label: Estado de venta
+        type: select
+        options:
+          values:
+            - Disponible
+            - Reservada
+            - Vendida
+        default: Disponible
+      - name: fecha
+        label: Fecha de publicación
+        type: date
+      - name: body
+        label: Descripción o historia de la obra
+        type: rich-text
+
+  - name: artistas
+    label: Fichas de Artistas
+    type: collection
+    path: src/content/artistas
+    fields:
+      - name: nombre
+        label: Nombre artístico
+        type: string
+        required: true
+      - name: foto
+        label: Foto de perfil
+        type: image
+      - name: especialidad
+        label: Disciplina principal
+        type: string
+      - name: instagram
+        label: Enlace Instagram
+        type: string
+      - name: web_personal
+        label: Otra red o web
+        type: string
+      - name: body
+        label: Biografía y trayectoria
+        type: rich-text
+
+  - name: blog
+    label: Blog y Exposiciones
+    type: collection
+    path: src/content/blog
+    fields:
+      - name: title
+        label: Titular
+        type: string
+        required: true
+      - name: autor
+        label: Escrito por
+        type: select
+        options:
+          values:
+            - Colectivo Galeoska
+            - Martina Bugallo
+            - Mavi Castañeiras
+            - Sergio Ribeiro
+      - name: fecha
+        label: Fecha
+        type: date
+        required: true
+      - name: portada
+        label: Imagen destacada
+        type: image
+      - name: resumen
+        label: Resumen corto para portada
+        type: text
+      - name: body
+        label: Contenido del artículo
+        type: rich-text
+
+  - name: ajustes
+    label: Ajustes Generales (Contacto y Redes)
+    type: file
+    path: src/data/ajustes.json
+    fields:
+      - name: nombre_colectivo
+        label: Nombre del colectivo
+        type: string
+      - name: lema
+        label: Subtítulo o lema en portada
+        type: string
+      - name: whatsapp
+        label: Teléfono WhatsApp (solo números con prefijo, ej. 34633504021)
+        type: string
+      - name: email
+        label: Correo de contacto
+        type: string
+      - name: instagram
+        label: Instagram del grupo
+        type: string
+      - name: facebook
+        label: Facebook del grupo
+        type: string
+      - name: giscus_repo_id
+        label: ID Repositorio Giscus (likes y comentarios)
+        type: string
+      - name: giscus_category_id
+        label: ID Categoría Giscus
+        type: string
