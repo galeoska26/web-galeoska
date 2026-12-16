@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const artistas = await getCollection('artistas');
+---
+
+<Layout title="Artistas — Galeoska">
+  <h1 style="margin-bottom: 10px;">Artistas del Colectivo</h1>
+  <p style="color: var(--muted); margin-bottom: 30px;">Conoce a los integrantes de Galeoska y visita sus galerías personales.</p>
+
+  <div class="grid">
+    {artistas.map((artista) => (
+      <a href={`/artistas/${artista.id}`} class="card">
+        {artista.data.foto
+          ? <img src={artista.data.foto} alt={artista.data.nombre} class="card-img" />
+          : <div class="card-img">{artista.data.nombre}</div>}
+        <div class="card-body">
+          <h2 style="font-size: 1.25rem; margin-bottom: 4px;">{artista.data.nombre}</h2>
+          <p style="font-size: 0.92rem; color: var(--muted);">{artista.data.especialidad}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</Layout>
