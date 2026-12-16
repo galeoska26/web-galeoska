@@ -1,0 +1,85 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+import ajustes from '../../data/ajustes.json';
+
+export async function getStaticPaths() {
+  const obras = await getCollection('obras');
+  return obras.map((obra) => ({
+    params: { slug: obra.id },
+    props: { obra },
+  }));
+}
+
+const { obra } = Astro.props;
+const { Content } = await render(obra);
+
+const mensajeWa = encodeURIComponent(
+  `Hola, me interesa la obra "${obra.data.titulo}" de ${obra.data.artista} que he visto en la web de Galeoska.`
+);
+const urlWhatsapp = `https://wa.me{ajustes.whatsapp}?text=${mensajeWa}`;
+---
+
+<Layout title={`${obra.data.titulo} — Galeoska`}>
+  <a href="/galeria" style="display: inline-block; margin-bottom: 24px; color: var(--muted);">← Volver a la galería</a>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: start; margin-bottom: 60px;">
+    <div>
+      {obra.data.imagen
+        ? <img src={obra.data.imagen} alt={obra.data.titulo} style="border-radius: 8px; border: 1px solid var(--border); width: 100%;" />
+        : <div class="card-img" style="border-radius: 8px;">Sin fotografía subida</div>}
+    </div>
+
+    <div>
+      <span class={`badge ${obra.data.estado}`}>{obra.data.estado}</span>
+      <h1 style="font-size: 2rem; margin-bottom: 6px;">{obra.data.titulo}</h1>
+      <p style="font-size: 1.1rem; color: var(--muted); margin-bottom: 20px;">Por <strong>{obra.data.artista}</strong></p>
+
+      <ul style="list-style: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 16px 0; margin-bottom: 20px; display: grid; gap: 8px; font-size: 0.95rem;">
+        {obra.data.tecnica && <li><strong>Técnica:</strong> {obra.data.tecnica}</li>}
+        {obra.data.medidas && <li><strong>Medidas:</strong> {obra.data.medidas}</li>}
+        {obra.data.anio && <li><strong>Año:</strong> {obra.data.anio}</li>}
+        {obra.data.precio && <li><strong>Referencia:</strong> {obra.data.precio}</li>}
+      </ul>
+
+      <div style="margin-bottom: 28px; color: var(--text);">
+        <Content />
+      </div>
+
+      {obra.data.estado !== 'Vendida' && (
+        <a href={urlWhatsapp} target="_blank" rel="noopener" class="btn btn-wa" style="font-size: 1rem; padding: 14px 22px;">
+          Consultar / Comprar por WhatsApp
+        </a>
+      )}
+    </div>
+  </div>
+
+  <section style="border-top: 1px solid var(--border); padding-top: 40px; max-width: 760px;">
+    <h2 style="margin-bottom: 8px;">Me gusta y comentarios sobre esta obra</h2>
+    <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 20px;">
+      Deja tu reacción o comentario sobre la pieza.
+    </p>
+    {ajustes.giscus_repo_id && ajustes.giscus_category_id ? (
+      <script
+        src="https://giscus.app"
+        data-repo="galeoska26/web-galeoska"
+        data-repo-id={ajustes.giscus_repo_id}
+        data-category="General"
+        data-category-id={ajustes.giscus_category_id}
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="light"
+        data-lang="es"
+        crossorigin="anonymous"
+        async
+      ></script>
+    ) : (
+      <p style="padding: 16px; background: #f3f1ec; border-radius: 6px; font-size: 0.9rem;">
+        Los likes y comentarios se activarán en cuanto añadáis los IDs de Giscus en <strong>Ajustes Generales</strong>.
+      </p>
+    )}
+  </section>
+</Layout>
