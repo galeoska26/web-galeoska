@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ajustes from '../data/ajustes.json';
+---
+
+<Layout title="Contacto — Galeoska">
+  <div style="max-width: 640px; margin: 0 auto;">
+    <h1 style="margin-bottom: 10px;">Contacto</h1>
+    <p style="color: var(--muted); margin-bottom: 28px;">
+      ¿Te interesa alguna obra, quieres proponer una exposición o contactar con el colectivo? Escríbenos directamente.
+    </p>
+
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 28px; display: grid; gap: 18px;">
+      <div>
+        <strong>Correo electrónico:</strong><br />
+        <a href={`mailto:${ajustes.email}`} style="text-decoration: underline;">{ajustes.email}</a>
+      </div>
+
+      <div>
+        <strong>WhatsApp directo del colectivo:</strong><br />
+        <a href={`https://wa.me{ajustes.whatsapp}`} target="_blank" rel="noopener" class="btn btn-wa" style="margin-top: 8px;">
+          Abrir chat en WhatsApp (+{ajustes.whatsapp})
+        </a>
+      </div>
+
+      <div>
+        <strong>Redes sociales:</strong><br />
+        <div style="display: flex; gap: 14px; margin-top: 8px;">
+          {ajustes.instagram && <a href={ajustes.instagram} target="_blank" rel="noopener" style="text-decoration: underline;">Instagram</a>}
+          {ajustes.facebook && <a href={ajustes.facebook} target="_blank" rel="noopener" style="text-decoration: underline;">Facebook</a>}
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
