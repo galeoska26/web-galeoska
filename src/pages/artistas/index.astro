@@ -1,61 +1,25 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 
-export async function getStaticPaths() {
-  const artistas = await getCollection('artistas');
-  return artistas.map((artista) => ({
-    params: { slug: artista.id },
-    props: { artista },
-  }));
-}
-
-const { artista } = Astro.props;
-const { Content } = await render(artista);
-
-const todasLasObras = await getCollection('obras');
-const obrasArtista = todasLasObras.filter(
-  (obra) => obra.data.artista.toLowerCase() === artista.data.nombre.toLowerCase()
-);
+const artistas = await getCollection('artistas');
 ---
 
-<Layout title={`${artista.data.nombre} — Galeoska`}>
-  <a href="/artistas" style="display: inline-block; margin-bottom: 24px; color: var(--muted);">← Todos los artistas</a>
+<Layout title="Artistas — Galeoska">
+  <h1 style="margin-bottom: 10px;">Artistas del Colectivo</h1>
+  <p style="color: var(--muted); margin-bottom: 30px;">Conoce a los integrantes de Galeoska y visita sus galerías personales.</p>
 
-  <div style="display: flex; gap: 32px; flex-wrap: wrap; align-items: center; margin-bottom: 45px; padding-bottom: 35px; border-bottom: 1px solid var(--border);">
-    {artista.data.foto
-      ? <img src={artista.data.foto} alt={artista.data.nombre} style="width: 180px; height: 180px; object-fit: cover; border-radius: 50%; border: 1px solid var(--border);" />
-      : <div style="width: 180px; height: 180px; border-radius: 50%; background: #ece9e2; display: flex; align-items: center; justify-content: center; font-weight: 600;">{artista.data.nombre}</div>}
-
-    <div style="flex: 1; min-width: 260px;">
-      <h1 style="font-size: 2.1rem; margin-bottom: 4px;">{artista.data.nombre}</h1>
-      {artista.data.especialidad && <p style="color: var(--muted); font-size: 1.05rem; margin-bottom: 14px;">{artista.data.especialidad}</p>}
-      <div style="margin-bottom: 16px;">
-        <Content />
-      </div>
-      <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-        {artista.data.instagram && <a href={artista.data.instagram} target="_blank" rel="noopener" class="btn">Instagram</a>}
-        {artista.data.web_personal && <a href={artista.data.web_personal} target="_blank" rel="noopener" class="btn" style="background: transparent; color: var(--text); border: 1px solid var(--border);">Web / Red</a>}
-      </div>
-    </div>
+  <div class="grid">
+    {artistas.map((artista) => (
+      <a href={`/artistas/${artista.id}`} class="card">
+        {artista.data.foto
+          ? <img src={artista.data.foto} alt={artista.data.nombre} class="card-img" />
+          : <div class="card-img">{artista.data.nombre}</div>}
+        <div class="card-body">
+          <h2 style="font-size: 1.25rem; margin-bottom: 4px;">{artista.data.nombre}</h2>
+          <p style="font-size: 0.92rem; color: var(--muted);">{artista.data.especialidad}</p>
+        </div>
+      </a>
+    ))}
   </div>
-
-  <h2 style="margin-bottom: 20px;">Obras de {artista.data.nombre}</h2>
-  {obrasArtista.length > 0 ? (
-    <div class="grid">
-      {obrasArtista.map((obra) => (
-        <a href={`/galeria/${obra.id}`} class="card">
-          {obra.data.imagen
-            ? <img src={obra.data.imagen} alt={obra.data.titulo} class="card-img" />
-            : <div class="card-img">Sin imagen todavía</div>}
-          <div class="card-body">
-            <span class={`badge ${obra.data.estado}`}>{obra.data.estado}</span>
-            <h3 style="font-size: 1.1rem;">{obra.data.titulo}</h3>
-          </div>
-        </a>
-      ))}
-    </div>
-  ) : (
-    <p style="color: var(--muted);">Aún no hay obras publicadas en esta ficha.</p>
-  )}
 </Layout>
